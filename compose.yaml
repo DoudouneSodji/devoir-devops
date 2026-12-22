@@ -1,0 +1,17 @@
+name: devoir-ngonesow008
+services:
+  api:
+    image: todo-api:v1-ngonesow008
+    ports:
+      - "8021:8080"
+    environment:
+      PROPRIETAIRE: ngonesow008
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 5s
+  client:
+    image: alpine:3.20
+    depends_on:
+      api:
+        condition: service_healthy
+    command: sh -c "wget -qO- http://api:8080/actuator/health; echo"
