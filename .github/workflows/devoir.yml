@@ -1,0 +1,33 @@
+name: Devoir CI
+
+on:
+  # TODO 1 : déclencher le workflow sur un push vers main ET sur toute pull request
+
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO 2 : installer Java 21 (distribution temurin) avec le cache Maven
+
+
+      # TODO 3 : compiler et lancer les tests avec Maven (mode batch)
+
+
+      - name: Signature
+        run: echo "Devoir de ${{ github.actor }} - seance ${{ vars.CODE_SEANCE }} - email ${{ secrets.EMAIL }}"
+
+  docker:
+    # TODO 4 : ce job ne doit démarrer que si build-test a réussi
+
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO 5 : construire l'image Docker avec le tag todo-api:<SHA du commit>
+
+
+      - name: Taille de l'image
+        run: docker images todo-api
